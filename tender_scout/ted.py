@@ -14,7 +14,13 @@ from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
 from typing import Any, Callable
 
+import logging
+
 import httpx
+
+from .resilience import RetryableError, RetryPolicy, TokenBucket
+
+log = logging.getLogger("tender_scout.ted")
 
 SEARCH_URL = "https://api.ted.europa.eu/v3/notices/search"
 DETAIL_URL = "https://ted.europa.eu/en/notice/-/detail/{number}"
@@ -23,6 +29,8 @@ FIELDS = [
     "publication-number",
     "publication-date",
     "notice-type",
+    "notice-version",
+    "procedure-identifier",
     "notice-title",
     "buyer-name",
     "organisation-country-buyer",
@@ -181,15 +189,39 @@ def build_query(
 Transport = Callable[[dict[str, Any]], dict[str, Any]]
 
 
-def http_transport(payload: dict[str, Any], timeout: float = 30.0) -> dict[str, Any]:
+_BUCKET = TokenBucket(rate=2.0, capacity=4)  # stay well under TED's fair-use limits
+_RETRY = RetryPolicy()
+
+
+def _post_once(payload: dict[str, Any], timeout: float) -> dict[str, Any]:
     try:
         resp = httpx.post(SEARCH_URL, json=payload, timeout=timeout)
-        resp.raise_for_status()
-    except httpx.HTTPStatusError as exc:
-        raise TedUnavailable(f"TED answered {exc.response.status_code}: {exc.response.text[:200]}") from exc
-    except httpx.HTTPError as exc:
-        raise TedUnavailable(f"TED could not be reached: {exc}") from exc
+    except (httpx.TimeoutException, httpx.TransportError) as exc:
+        raise RetryableError(f"TED could not be reached: {exc}") from exc
+    if resp.status_code == 429 or resp.status_code >= 500:
+        retry_after = resp.headers.get("Retry-After")
+        raise RetryableError(
+            f"TED answered {resp.status_code}",
+            retry_after=float(retry_after) if retry_after and retry_after.isdigit() else None,
+        )
+    if resp.status_code >= 400:
+        # A bad query will not get better on retry.
+        raise TedUnavailable(f"TED answered {resp.status_code}: {resp.text[:200]}")
     return resp.json()
+
+
+def http_transport(payload: dict[str, Any], timeout: float = 30.0) -> dict[str, Any]:
+    def attempt() -> dict[str, Any]:
+        _BUCKET.acquire()
+        return _post_once(payload, timeout)
+
+    def on_retry(n: int, exc: Exception, wait: float) -> None:
+        log.warning("TED retry %d after %.2fs: %s", n, wait, exc)
+
+    try:
+        return _RETRY.run(attempt, on_retry=on_retry)
+    except RetryableError as exc:
+        raise TedUnavailable(str(exc)) from exc
 
 
 class TedClient:

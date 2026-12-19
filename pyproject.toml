@@ -1,6 +1,6 @@
 [project]
 name = "tender-scout"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find and qualify EU public tenders with an MCP server, an Agent Skill and evals."
 requires-python = ">=3.11"
 dependencies = ["mcp>=2.4,<3", "httpx>=0.27"]
@@ -10,6 +10,7 @@ dev = ["pytest>=8", "anyio>=4"]
 
 [project.scripts]
 tender-scout-mcp = "tender_scout.server:main"
+tender-scout = "tender_scout.cli:main"
 
 [build-system]
 requires = ["setuptools>=69"]

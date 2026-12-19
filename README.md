@@ -10,7 +10,7 @@ Hamburg ([profile](profiles/nordlicht-it.json)). The tenders are real: in
 December 2026 alone, TED published 232 open IT-services notices for Germany,
 mostly in German.
 
-## What's here (v0.1)
+## What's here (v0.2)
 
 - **MCP server** ([`tender_scout/server.py`](tender_scout/server.py)) with three
   read-only tools: `search_tenders`, `get_tender`, `upcoming_deadlines`. It
@@ -22,6 +22,20 @@ mostly in German.
 - **Snapshot for evals** ([`data/`](data/)): 60 real notices from 19 Dec 2026,
   plus a labelling sheet. Human bid/no-bid labels are the ground truth for the
   eval set.
+
+- **Idempotent ingestion** ([`tender_scout/store.py`](tender_scout/store.py)):
+  `tender-scout ingest` pulls recent notices into SQLite. Re-runs change
+  nothing, award notices that arrive before their call for tenders still
+  close the procedure, corrigenda move deadlines, unknown notice types are
+  flagged instead of dropped, and every run is audited. The first live run
+  caught two notice types the code didn't know yet.
+- **Polite, resilient TED client** ([`tender_scout/resilience.py`](tender_scout/resilience.py)):
+  token-bucket rate limit, retries with exponential backoff and jitter on
+  429/5xx, `Retry-After` respected, no retries on bad queries.
+- **Plans**: [eval plan](docs/eval-plan.md),
+  [observability plan](docs/observability.md),
+  [security and permissions](docs/security.md) (including a lethal-trifecta
+  audit: the agent has no outbound channel, by design).
 
 ## Design choices
 
@@ -39,7 +53,8 @@ mostly in German.
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                       # 14 tests, no network needed
+pytest -q                       # 25 tests, no network needed
+tender-scout ingest --days 14   # live TED notices into tenders.sqlite
 tender-scout-mcp                # MCP server over stdio
 ```
 
