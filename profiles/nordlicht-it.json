@@ -1,0 +1,28 @@
+{
+  "company": "Nordlicht IT GmbH (fictional)",
+  "about": "IT services company in Hamburg, 180 staff. Builds and runs cloud and data platforms for public sector and mid-size companies.",
+  "strengths": [
+    "Microsoft Azure and Microsoft 365 migration and operations",
+    "Kubernetes and managed container platforms",
+    "Custom software in Python, TypeScript and .NET",
+    "Data platforms and AI applications (RAG, chat assistants, document search)",
+    "IT security consulting and ISO 27001 implementation"
+  ],
+  "not_offered": [
+    "SAP implementation or SAP operations",
+    "Hardware or licence resale only",
+    "Telecoms networks and cabling",
+    "Specialist domain software we would have to buy in (e.g. hospital, chemistry databases)"
+  ],
+  "certifications": ["ISO 27001"],
+  "missing_certifications": ["BSI C5", "VS-NfD clearance"],
+  "delivery_countries": ["DEU", "AUT"],
+  "languages": ["de", "en"],
+  "contract_value_eur": {"min": 50000, "max": 3000000},
+  "min_days_to_prepare_bid": 10,
+  "references": [
+    "Azure landing zone for a German federal state agency",
+    "Document search assistant for a regional health insurer",
+    "Kubernetes platform operations for a municipal IT provider"
+  ]
+}

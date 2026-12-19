@@ -1,0 +1,197 @@
+{
+ "notices": [
+  {
+   "place-of-performance": [
+    "DE212",
+    "DEU",
+    "DE212",
+    "DEU"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2027-01-25+01:00"
+   ],
+   "description-lot": {
+    "deu": [
+     "Gegenstand der Vergabe ist der Abschluss eines Überlassungsvertrages für folgende Lizenzen Jira und Confluence: Laufzeit 15.02.2027 - 14.02.2028 3000 User Jira: SEN-54570453 E-43X-QP8-PZW-BF8 JIRA Software (Data Center): Commercial Term License SEN-54570454 E-43X-QP7-QW6-QV8 Secure Fields - Data Security & Privacy - ROA Ready! for JIRA Software (Data Center): Commercial Term License SEN-54570455 E-43X-QP8-J7X-N8D ScriptRunner for Jira for JIRA Software (Data Center): Commercial Term License SEN-54570456 E-43X-QPG-DZE-JCE Email This Issue for JIRA Software (Data Center): Commercial Term License SEN-54570457 E-43X-QP7-QZ3-BSK Structure by Tempo - Jira Portfolio Management PPM Data Center for JIRA Software (Data Center): Commercial Term License SEN-54570458 E-43X-QPG-AEQ-XS8 The Scheduler for JIRA Software (Data Center): Commercial Term License SEN-54570460 E-43X-QPG-GWJ-7XG Xray - Test Management for Jira for JIRA Software (Data Center): Commercial Term License SEN-54570461 E-43X-QPG-HE5-9MN Agile Hive | SAFe Structure ART PI Planning Roadmaps for JIRA Software (Data Center): Commercial Term License SEN-54570462 E-43X-QP8-J3X-ZY2 eazyBI for Jira Reports, Charts, and Dashboards for JIRA Software (Data Center): Commercial Term License SEN-54570463 E-43X-QS7-P6M-EWG Checklists for Jira (Enterprise) by HeroCoders Data Center for JIRA Software (Data Center): Commercial Term License SEN-60160921 E-43X-QRJ-4G7-TTC Dynamic Forms for Jira for JIRA Software (Data Center): Commercial Term License SEN-74489696 E-43X-QSB-TM2-7VD Better PDF Exporter for Jira for JIRA Software (Data Center): Commercial Term License E-456-949-RWK-9CK Backbone Work Sync for Jira (Two Way Issue Sync) Confluence: SEN-54365918 E-43X-QP8-HZZ-RKA Scaffolding Forms & Templates for Confluence for Confluence (Data Center): Commercial Term License SEN-54365919 E-43X-QP8-J4C-Z55 Table Filter, Charts & Spreadsheets for Confluence Data Center for Confluence (Data Center): Commercial Term License SEN-54365920 E-43X-QP6-PYE-JVE Scroll Versions for Confluence Data Center for Confluence (Data Center): Commercial Term License SEN-54365922 E-43X-QP6-Q5P-2TQ ScriptRunner for Confluence for Confluence (Data Center): Commercial Term License SEN-54365923 E-43X-QP8-J8B-H84 draw.io Diagrams | UML, BPMN, AWS, ERD, & Flowcharts for Confluence (Data Center): Commercial Term License SEN-54365924 E-43X-QP8-J8S-4CC Confluence (Data Center): Commercial Term License SEN-58559243 E-43X-QQA-4DD-QVU Easy Heading Macro (Floating Table of Contents) Data Center for Confluence (Data Center): Commercial Term License SEN-58559244 E-43X-QQA-4DU-HRU PocketQuery - Connect SQL Databases & REST in Confluence Data Center for Confluence (Data Center): Commercial Term License SEN-62664498 E-43X-QP8-4WP-MWE eazyBI for Confluence Reports, Charts, and Dashboards for Confluence (Data Center): Commercial Term License SEN-90499934 E-44K-88F-XP8-W59 Smart Terms Glossary (Definitions, Highlight, Terminology) for Confluence (Data Center): Commercial Term License"
+    ]
+   },
+   "notice-type": "cn-standard",
+   "publication-number": "884584-2026",
+   "classification-cpv": [
+    "72268000",
+    "72268000"
+   ],
+   "organisation-country-buyer": [
+    "DEU"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "publication-date": "2026-12-18+01:00",
+   "buyer-name": {
+    "deu": [
+     "Phoenics.IT GmbH"
+    ]
+   },
+   "notice-title": {
+    "hun": "Németország – Szoftverellátási szolgáltatások – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "lav": "Vācija – Programmatūras piegādes pakalpojumi – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "swe": "Tyskland – Tillhandahållande av programvara – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "gle": "An Ghearmáin – Software supply services – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "ell": "Γερμανία – Υπηρεσίες προμήθειας λογισμικού – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "spa": "Alemania – Servicios de suministro de software – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "est": "Saksamaa – Tarkvara tarnimisteenused – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "nld": "Duitsland – Leveren van software – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "fin": "Saksa – Ohjelmiston toimituspalvelut – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "pol": "Niemcy – Usługi dostawy oprogramowania – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "hrv": "Njemačka – Usluge dobave programske podrške – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "ces": "Německo – Dodávka programového vybavení – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "dan": "Tyskland – Levering af programmel – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "ron": "Germania – Servicii de furnizare de software – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "por": "Alemanha – Serviços de fornecimento de software – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "slk": "Nemecko – Dodávky softvéru – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "fra": "Allemagne – Services de fourniture de logiciels – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "mlt": "Il-Ġermanja – Servizzi tal-forniment tas-software – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "deu": "Deutschland – Bereitstellung von Software – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "lit": "Vokietija – Programinės įrangos tiekimo paslaugos – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "ita": "Germania – Servizi di fornitura di software – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "bul": "Гepмaния – Услуги по доставка на софтуерни продукти – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "slv": "Nemčija – Storitve oskrbe s programsko opremo – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)",
+    "eng": "Germany – Software supply services – Überlassung von Lizenzen Jira (Data Center) und Confluence (Data Center)"
+   }
+  },
+  {
+   "place-of-performance": [
+    "DEB17",
+    "DEU",
+    "DEB17",
+    "DEU"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2027-01-19+01:00"
+   ],
+   "description-lot": {
+    "deu": [
+     "Gegenstand der Ausschreibung ist die Bereitstellung, Konfiguration, Inbetriebnahme, der Betrieb einschließlich Hosting sowie die Wartung einer KI-gestützten Softwarelösung zur automatisierten Straßenzustandserfassung, einschließlich mobiler Erfassungsapplikation, KI-basierter Bild-auswertung, webgestütztem Analyse-Dashboard und Schnittstellenanbindung an die kommunale Datenplattform (UDP) des Landkreises Mayen-Koblenz. Die Basisleistung bezieht sich auf die drei Pilotgebiete Bendorf (ca. 70 km Straße), Weißenthurm (ca. 180 km Straße) und Maifeld (ca. 132 km Straße). Erfasst werden die Verkehrsflächen in der Baulast des Landkreises sowie der jeweiligen Kommunen."
+    ]
+   },
+   "notice-type": "cn-standard",
+   "publication-number": "883992-2026",
+   "classification-cpv": [
+    "72260000",
+    "72263000",
+    "72267000",
+    "72415000",
+    "48000000",
+    "72260000",
+    "72263000",
+    "72267000",
+    "72415000",
+    "14800000"
+   ],
+   "organisation-country-buyer": [
+    "DEU"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "publication-date": "2026-12-18+01:00",
+   "buyer-name": {
+    "deu": [
+     "Kreisverwaltung Mayen-Koblenz"
+    ]
+   },
+   "notice-title": {
+    "hun": "Németország – Szoftverrel kapcsolatos szolgáltatások – Digitale Straßenzustandserfassung",
+    "lav": "Vācija – Ar programmatūru saistītie pakalpojumi – Digitale Straßenzustandserfassung",
+    "swe": "Tyskland – Programrelaterade tjänster – Digitale Straßenzustandserfassung",
+    "gle": "An Ghearmáin – Software-related services – Digitale Straßenzustandserfassung",
+    "ell": "Γερμανία – Υπηρεσίες σχετιζόμενες με λογισμικά – Digitale Straßenzustandserfassung",
+    "spa": "Alemania – Servicios relacionados con el software – Digitale Straßenzustandserfassung",
+    "est": "Saksamaa – Tarkvaraga seotud teenused – Digitale Straßenzustandserfassung",
+    "nld": "Duitsland – Diensten in verband met software – Digitale Straßenzustandserfassung",
+    "fin": "Saksa – Ohjelmistoihin liittyvät palvelut – Digitale Straßenzustandserfassung",
+    "pol": "Niemcy – Usługi w zakresie oprogramowania – Digitale Straßenzustandserfassung",
+    "hrv": "Njemačka – Usluge povezane s programskom podrškom – Digitale Straßenzustandserfassung",
+    "ces": "Německo – Služby programového vybavení – Digitale Straßenzustandserfassung",
+    "dan": "Tyskland – Programmelrelaterede tjenester – Digitale Straßenzustandserfassung",
+    "ron": "Germania – Servicii de software – Digitale Straßenzustandserfassung",
+    "por": "Alemanha – Serviços relacionados com software – Digitale Straßenzustandserfassung",
+    "slk": "Nemecko – Služby súvisiace so softvérom – Digitale Straßenzustandserfassung",
+    "fra": "Allemagne – Services relatifs aux logiciels – Digitale Straßenzustandserfassung",
+    "mlt": "Il-Ġermanja – Servizzi relatati mas-software – Digitale Straßenzustandserfassung",
+    "deu": "Deutschland – Dienstleistungen in Verbindung mit Software – Digitale Straßenzustandserfassung",
+    "lit": "Vokietija – Su programine įranga susijusios paslaugos – Digitale Straßenzustandserfassung",
+    "ita": "Germania – Servizi connessi al software – Digitale Straßenzustandserfassung",
+    "bul": "Гepмaния – Услуги, свързани със софтуерни продукти – Digitale Straßenzustandserfassung",
+    "slv": "Nemčija – Storitve, povezane s programsko opremo – Digitale Straßenzustandserfassung",
+    "eng": "Germany – Software-related services – Digitale Straßenzustandserfassung"
+   }
+  },
+  {
+   "place-of-performance": [
+    "DE111",
+    "DEU",
+    "DE111",
+    "DEU"
+   ],
+   "deadline-receipt-tender-date-lot": [
+    "2027-01-12+01:00"
+   ],
+   "description-lot": {
+    "deu": [
+     "Das für diese Ausschreibung in Aussicht stehende Auftragsvolumen wird so genau wie möglich umschrieben. Der Bedarf ist jedoch (evtl. in einigen Bereichen) nicht verbindlich und abschließend festlegbar und gibt somit nur eine geschätzte Auftragsmenge und einen voraussichtlichen Abrufszeitpunkt für die Leistungserbringung wieder. Es kann daher nicht ausgeschlossen werden, dass einzelne Leistungen in einer anderen Größenordnung oder/und einem anderen Zeitraum abgerufen werden. Personalkategorie P1 \"Gesamtprojektleitung\": 140 Personentage Personalkategorie P2 \"Software-/Webentwickler\": 213 Personentage Personalkategorie P3 \"Design/Grafik\": 52 Personentage Personalkategorie P4 \"Fachadministration/Systemadministration\": 63 Personentage Personalkategorie P5 \"UX-Designer\": 100 Personentage Ein Personentag umfasst acht Arbeitsstunden."
+    ]
+   },
+   "notice-type": "cn-standard",
+   "publication-number": "883936-2026",
+   "classification-cpv": [
+    "72413000",
+    "72000000",
+    "72413000",
+    "72000000"
+   ],
+   "organisation-country-buyer": [
+    "DEU"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "publication-date": "2026-12-18+01:00",
+   "buyer-name": {
+    "deu": [
+     "Land Baden-Württemberg vertreten durch die Cybersicherheitsagentur Baden-Württemberg"
+    ]
+   },
+   "notice-title": {
+    "hun": "Németország – Weboldal-tervezési szolgáltatások – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "lav": "Vācija – Globālā tīmekļa www lapu projektēšanas pakalpojumi – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "swe": "Tyskland – Webbsideutformningstjänster – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "gle": "An Ghearmáin – World wide web (www) site design services – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "ell": "Γερμανία – Υπηρεσίες σχεδιασμού τοποθεσιών Παγκόσμιου Ιστού (WWW) – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "spa": "Alemania – Servicios de diseño de sitios web www – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "est": "Saksamaa – WWW-veebilehtede kujundusteenused – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "nld": "Duitsland – Diensten voor het ontwerpen van websites – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "fin": "Saksa – WWW-sivustojen suunnittelupalvelut – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "pol": "Niemcy – Usługi w zakresie projektowania stron WWW – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "hrv": "Njemačka – Usluge oblikovanja www portala – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "ces": "Německo – Návrh webových (www) stránek – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "dan": "Tyskland – WWW-netstedsdesigntjenester – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "ron": "Germania – Servicii de proiectare de site-uri WWW (World Wide Web) – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "por": "Alemanha – Serviços de concepção de sítios da World Wide Web (WWW) – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "slk": "Nemecko – Návrh webových (www) sídiel – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "fra": "Allemagne – Services de conception de sites WWW (World Wide Web) – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "mlt": "Il-Ġermanja – Servizzi ta' disinn ta' siti web WWW – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "deu": "Deutschland – Website-Gestaltung – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "lit": "Vokietija – Visuotinio žiniatinklio (WWW) tinklaviečių projektavimo paslaugos – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "ita": "Germania – Servizi di progettazione di siti per il World wide web (WWW) – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "bul": "Гepмaния – Услуги по уебдизайн – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "slv": "Nemčija – Storitve načrtovanja spletnih mest na svetovnem spletu omrežij (WWW) – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+    "eng": "Germany – World wide web (www) site design services – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW"
+   }
+  }
+ ]
+}
