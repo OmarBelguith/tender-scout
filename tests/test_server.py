@@ -24,7 +24,7 @@ def server():
 async def test_tools_are_listed_read_only(server):
     async with Client(server) as client:
         tools = {t.name: t for t in (await client.list_tools()).tools}
-    assert set(tools) == {"search_tenders", "get_tender", "upcoming_deadlines"}
+    assert set(tools) == {"search_tenders", "get_tender", "upcoming_deadlines", "check_gates"}
     assert all(t.annotations.read_only_hint for t in tools.values())
 
 

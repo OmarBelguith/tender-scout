@@ -14,15 +14,49 @@
     "Telecoms networks and cabling",
     "Specialist domain software we would have to buy in (e.g. hospital, chemistry databases)"
   ],
-  "certifications": ["ISO 27001"],
-  "missing_certifications": ["BSI C5", "VS-NfD clearance"],
-  "delivery_countries": ["DEU", "AUT"],
-  "languages": ["de", "en"],
-  "contract_value_eur": {"min": 50000, "max": 3000000},
+  "certifications": [
+    "ISO 27001"
+  ],
+  "missing_certifications": [
+    "BSI C5",
+    "VS-NfD clearance"
+  ],
+  "delivery_countries": [
+    "DEU",
+    "AUT"
+  ],
+  "languages": [
+    "de",
+    "en"
+  ],
+  "contract_value_eur": {
+    "min": 50000,
+    "max": 3000000
+  },
   "min_days_to_prepare_bid": 10,
   "references": [
     "Azure landing zone for a German federal state agency",
     "Document search assistant for a regional health insurer",
     "Kubernetes platform operations for a municipal IT provider"
-  ]
+  ],
+  "gate_keywords": {
+    "not_offered": [
+      "SAP",
+      "S/4HANA",
+      "S4HANA",
+      "Verkabelung",
+      "Cabling",
+      "Telekommunikation",
+      "Hardwarelieferung",
+      "Lizenzen",
+      "licences",
+      "Krankenhausinformationssystem"
+    ],
+    "missing_certifications": [
+      "C5",
+      "VS-NfD",
+      "Geheimschutz",
+      "Sicherheitsüberprüfung"
+    ]
+  }
 }

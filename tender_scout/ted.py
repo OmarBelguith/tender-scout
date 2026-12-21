@@ -75,6 +75,7 @@ class Tender:
     currency: str | None = None
     description: str = ""
     description_lang: str | None = None
+    places: list[str] = field(default_factory=list)
     url: str = ""
 
     def to_dict(self) -> dict[str, Any]:
@@ -144,6 +145,7 @@ def normalize(notice: dict[str, Any]) -> Tender:
         currency=_first(notice.get("estimated-value-cur-lot")),
         description=description.strip(),
         description_lang=desc_lang,
+        places=list(dict.fromkeys(notice.get("place-of-performance") or [])),
         url=DETAIL_URL.format(number=number),
     )
 

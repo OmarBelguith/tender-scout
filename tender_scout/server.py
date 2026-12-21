@@ -13,6 +13,10 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel
 
+import json
+from pathlib import Path
+
+from . import gates
 from .ted import InvalidInput, TedClient, TedUnavailable, Tender, build_query, days_left
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=True)
@@ -57,8 +61,12 @@ def _out(t: Tender, today: date | None = None) -> TenderOut:
     )
 
 
-def build_server(client: TedClient | None = None) -> MCPServer:
+DEFAULT_PROFILE = Path(__file__).resolve().parent.parent / "profiles" / "nordlicht-it.json"
+
+
+def build_server(client: TedClient | None = None, profile: dict | None = None) -> MCPServer:
     client = client or TedClient()
+    profile = profile or json.loads(DEFAULT_PROFILE.read_text())
     mcp = MCPServer("tender-scout")
 
     @mcp.tool(
@@ -127,6 +135,24 @@ def build_server(client: TedClient | None = None) -> MCPServer:
         closing.sort(key=lambda t: t.days_left if t.days_left is not None else 999)
         closing = closing[: max(1, min(int(limit), 50))]
         return SearchResult(query=query, count=len(closing), tenders=closing)
+
+    @mcp.tool(
+        title="Check hard bid gates",
+        description=(
+            "Check a tender against the company's hard gates in code: days to deadline, estimated value, "
+            "country of performance, plus keyword flags for services we don't offer and certifications we "
+            "lack. A 'fail' is final and means no-bid. A 'flag' needs confirmation from the notice text."
+        ),
+        annotations=READ_ONLY,
+    )
+    def check_gates(publication_number: str) -> dict:
+        try:
+            tender = client.get(publication_number)
+        except (InvalidInput, TedUnavailable) as exc:
+            raise ToolError(str(exc)) from exc
+        if tender is None:
+            raise ToolError(f"No TED notice {publication_number}")
+        return gates.check(tender, profile).to_dict()
 
     return mcp
 

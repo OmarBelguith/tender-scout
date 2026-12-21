@@ -10,10 +10,11 @@ Hamburg ([profile](profiles/nordlicht-it.json)). The tenders are real: in
 December 2026 alone, TED published 232 open IT-services notices for Germany,
 mostly in German.
 
-## What's here (v0.2)
+## What's here (v0.3)
 
-- **MCP server** ([`tender_scout/server.py`](tender_scout/server.py)) with three
-  read-only tools: `search_tenders`, `get_tender`, `upcoming_deadlines`. It
+- **MCP server** ([`tender_scout/server.py`](tender_scout/server.py)) with four
+  read-only tools: `search_tenders`, `get_tender`, `upcoming_deadlines`,
+  `check_gates`. It
   works in Claude Code, Claude Desktop, and any other MCP client.
 - **Agent Skill** ([`skills/qualify-tender`](skills/qualify-tender/SKILL.md)):
   hard gates first (services we don't offer, missing certifications, deadline
@@ -23,6 +24,13 @@ mostly in German.
   plus a labelling sheet. Human bid/no-bid labels are the ground truth for the
   eval set.
 
+- **Hard gates in code** ([`tender_scout/gates.py`](tender_scout/gates.py),
+  MCP tool `check_gates`): deadline, value and country are decided by code,
+  never by the model, and `final_decision()` gives code the last word: a
+  model saying "bid" on a failed gate still ends as no-bid. Keyword matches
+  (SAP, BSI C5...) only raise flags for the model or a person to confirm. On
+  the 60-notice snapshot, code alone settles 9 tenders as no-bid with zero
+  model tokens, and flags 15 more.
 - **Idempotent ingestion** ([`tender_scout/store.py`](tender_scout/store.py)):
   `tender-scout ingest` pulls recent notices into SQLite. Re-runs change
   nothing, award notices that arrive before their call for tenders still
@@ -53,7 +61,7 @@ mostly in German.
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                       # 25 tests, no network needed
+pytest -q                       # 32 tests, no network needed
 tender-scout ingest --days 14   # live TED notices into tenders.sqlite
 tender-scout-mcp                # MCP server over stdio
 ```
