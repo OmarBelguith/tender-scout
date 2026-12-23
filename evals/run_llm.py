@@ -17,10 +17,10 @@ from pathlib import Path
 
 import httpx
 
-from tender_scout.qualifier import MockProvider, OpenRouterProvider, build_prompt, qualify
+from tender_scout.qualifier import PROMPT_VERSION, MockProvider, OpenRouterProvider, build_prompt, qualify
 from tender_scout import gates
 
-from .data import SNAPSHOT_DATE, SUBSETS, load_cases, load_profile
+from .data import SNAPSHOT_DATE, SUBSETS, load_cases, load_profile, load_split
 from .metrics import score
 from .report import write_report
 
@@ -40,9 +40,16 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--max-usd", type=float, default=0.50)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--mock", action="store_true", help="no network; always answers 'bid'")
+    ap.add_argument("--split", choices=["all", "calibration", "held_out"], default="all")
+    ap.add_argument("--final", action="store_true", help="required to score the held-out split")
     args = ap.parse_args(argv)
+    if args.split == "held_out" and not args.final:
+        ap.error("the held-out split is scored once, for the final number: pass --final")
 
     cases, profile = load_cases(), load_profile()
+    keep_ids = load_split(args.split)
+    if keep_ids is not None:
+        cases = [c for c in cases if c.tender.publication_number in keep_ids]
     if args.mock:
         provider, p_in, p_out = MockProvider(), 0.0, 0.0
     else:
@@ -52,12 +59,14 @@ def main(argv: list[str] | None = None) -> None:
     est_in = sum(len("".join(build_prompt(c.tender, profile, gates.check(c.tender, profile, SNAPSHOT_DATE),
                                           SNAPSHOT_DATE))) // 3 for c in cases)
     est = (est_in * p_in + len(cases) * EST_OUTPUT_TOKENS * p_out) / 1e6
+    print(f"prompt {PROMPT_VERSION}, split {args.split} ({len(cases)} notices)")
     print(f"{args.model}: ~{est_in:,} input tokens, ~{len(cases) * EST_OUTPUT_TOKENS:,} output, est. ${est:.3f}")
     if args.dry_run:
         return
 
     RESULTS.mkdir(exist_ok=True)
-    cache_path = RESULTS / f"llm-{args.model.replace('/', '_')}{'-mock' if args.mock else ''}.jsonl"
+    tag = f"-{args.split}-p{PROMPT_VERSION}"  # one cache per split and prompt version
+    cache_path = RESULTS / f"llm-{args.model.replace('/', '_')}{tag}{'-mock' if args.mock else ''}.jsonl"
     cache = {}
     if cache_path.exists():
         for line in cache_path.read_text().splitlines():

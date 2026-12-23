@@ -64,9 +64,11 @@ them directly. Rules never predict "review", which caps their macro F1. Both LLM
 say "bid" (bid recall 19%) but are never wrong when they do (bid precision
 100%, no-bid recall 90-97%). They mark notices outside the profile's listed
 strengths (a Moodle platform, an ERP, a backup system) as low fit, where the
-labeller would still bid. That is a calibration gap between the skill's fit
-rubric and the bid manager, not a parsing bug. The next step is to fix it on
-a calibration split, not by tuning the prompt on all 60. Full
+labeller would still bid. That was a calibration gap between the skill's fit
+rubric and the bid manager. Round 1 fixed the rubric on a frozen 30-row
+calibration half and scored the held-out half once. Both models reached 63%
+on held-out (bid recall 39-46%, up from 8-15%), against 67% for the rules.
+[Calibration write-up](evals/CALIBRATION.md). Full
 tables: [`evals/results/baselines.md`](evals/results/baselines.md).
 
 ```bash
