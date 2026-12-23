@@ -14,7 +14,9 @@ your network.
 **What we know so far** (60 real notices, one bid manager's labels):
 
 - The code rules alone matched the bid manager on 70% of notices. All 8
-  notices they auto-rejected were real no-bids.
+  notices they auto-rejected were labelled no-bid. Only 4 of those labels are
+  independent, though: the other 4 were changed to no-bid after the bid
+  manager was shown the rules. Week 1 of the pilot re-checks this.
 - After calibration, the AI layer matched 63% on unseen notices, while the rules
   matched 67%. The AI is cautious: when it says "bid", it is usually right, but it
   passes over some notices the bid manager would bid on. We therefore use it

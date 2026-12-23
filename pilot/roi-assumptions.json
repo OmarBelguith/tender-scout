@@ -3,7 +3,7 @@
  "notices_per_month": {"value": 595, "unit": "notices", "kind": "measured",
    "source": "TED Search API, 23 Dec 2026: same CPV/country/notice-type query as data/notices-2026-12-19.json, publication dates 1-30 Nov 2026"},
  "hard_gate_share": {"value": 0.133, "unit": "share", "kind": "measured",
-   "source": "8 of 60 labelled notices fail a hard gate (deadline, value, country); all 8 were labelled no-bid. Caveat: those 8 labels were checked against the rules, see data/LABELS.md"},
+   "source": "8 of 60 labelled notices fail a hard gate (deadline, value, country); all 8 were labelled no-bid. Caveat: 4 of those 8 labels were changed to no-bid after a rule check, so only 4 are independent; see data/LABELS.md"},
  "minutes_to_triage_a_notice": {"value": 10, "unit": "minutes", "kind": "assumption",
    "source": "No published figure found for reading and triaging one notice. Measure it in pilot week 1 by timing 20 notices"},
  "minutes_with_tool": {"value": 5, "unit": "minutes", "kind": "assumption",
