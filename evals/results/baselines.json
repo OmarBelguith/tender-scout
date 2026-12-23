@@ -1,0 +1,669 @@
+{
+ "label_counts": {
+  "no-bid": 29,
+  "bid": 26,
+  "review": 5
+ },
+ "systems": {
+  "majority": {
+   "all": {
+    "n": 60,
+    "accuracy": 0.483,
+    "per_class": {
+     "bid": {
+      "support": 26,
+      "precision": null,
+      "recall": 0.0
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 29,
+      "precision": 0.483,
+      "recall": 1.0
+     }
+    },
+    "macro_f1": 0.217,
+    "confusion": {
+     "bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 26
+     },
+     "review": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 5
+     },
+     "no-bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 29
+     }
+    }
+   },
+   "without_primed": {
+    "n": 57,
+    "accuracy": 0.491,
+    "per_class": {
+     "bid": {
+      "support": 24,
+      "precision": null,
+      "recall": 0.0
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 28,
+      "precision": 0.491,
+      "recall": 1.0
+     }
+    },
+    "macro_f1": 0.22,
+    "confusion": {
+     "bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 24
+     },
+     "review": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 5
+     },
+     "no-bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 28
+     }
+    }
+   },
+   "without_rule_changed": {
+    "n": 52,
+    "accuracy": 0.404,
+    "per_class": {
+     "bid": {
+      "support": 26,
+      "precision": null,
+      "recall": 0.0
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 21,
+      "precision": 0.404,
+      "recall": 1.0
+     }
+    },
+    "macro_f1": 0.192,
+    "confusion": {
+     "bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 26
+     },
+     "review": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 5
+     },
+     "no-bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 21
+     }
+    }
+   },
+   "judgement_only": {
+    "n": 49,
+    "accuracy": 0.408,
+    "per_class": {
+     "bid": {
+      "support": 24,
+      "precision": null,
+      "recall": 0.0
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 20,
+      "precision": 0.408,
+      "recall": 1.0
+     }
+    },
+    "macro_f1": 0.193,
+    "confusion": {
+     "bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 24
+     },
+     "review": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 5
+     },
+     "no-bid": {
+      "bid": 0,
+      "review": 0,
+      "no-bid": 20
+     }
+    }
+   },
+   "predictions": {
+    "884584-2026": "no-bid",
+    "884578-2026": "no-bid",
+    "884434-2026": "no-bid",
+    "883992-2026": "no-bid",
+    "883936-2026": "no-bid",
+    "883881-2026": "no-bid",
+    "883714-2026": "no-bid",
+    "883689-2026": "no-bid",
+    "883568-2026": "no-bid",
+    "883500-2026": "no-bid",
+    "883448-2026": "no-bid",
+    "883159-2026": "no-bid",
+    "883156-2026": "no-bid",
+    "883119-2026": "no-bid",
+    "882685-2026": "no-bid",
+    "882578-2026": "no-bid",
+    "882535-2026": "no-bid",
+    "882287-2026": "no-bid",
+    "882083-2026": "no-bid",
+    "882008-2026": "no-bid",
+    "881829-2026": "no-bid",
+    "881421-2026": "no-bid",
+    "881104-2026": "no-bid",
+    "880905-2026": "no-bid",
+    "880828-2026": "no-bid",
+    "880004-2026": "no-bid",
+    "879629-2026": "no-bid",
+    "879577-2026": "no-bid",
+    "879559-2026": "no-bid",
+    "879274-2026": "no-bid",
+    "879201-2026": "no-bid",
+    "879161-2026": "no-bid",
+    "878750-2026": "no-bid",
+    "878718-2026": "no-bid",
+    "878439-2026": "no-bid",
+    "878347-2026": "no-bid",
+    "878224-2026": "no-bid",
+    "878082-2026": "no-bid",
+    "877767-2026": "no-bid",
+    "877530-2026": "no-bid",
+    "877394-2026": "no-bid",
+    "877115-2026": "no-bid",
+    "877080-2026": "no-bid",
+    "876310-2026": "no-bid",
+    "876264-2026": "no-bid",
+    "876189-2026": "no-bid",
+    "875973-2026": "no-bid",
+    "875717-2026": "no-bid",
+    "875644-2026": "no-bid",
+    "875567-2026": "no-bid",
+    "875554-2026": "no-bid",
+    "874952-2026": "no-bid",
+    "874688-2026": "no-bid",
+    "874658-2026": "no-bid",
+    "874656-2026": "no-bid",
+    "874611-2026": "no-bid",
+    "874545-2026": "no-bid",
+    "874455-2026": "no-bid",
+    "874361-2026": "no-bid",
+    "874272-2026": "no-bid"
+   }
+  },
+  "rules": {
+   "all": {
+    "n": 60,
+    "accuracy": 0.7,
+    "per_class": {
+     "bid": {
+      "support": 26,
+      "precision": 0.611,
+      "recall": 0.846
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 29,
+      "precision": 0.833,
+      "recall": 0.69
+     }
+    },
+    "macro_f1": 0.488,
+    "confusion": {
+     "bid": {
+      "bid": 22,
+      "review": 0,
+      "no-bid": 4
+     },
+     "review": {
+      "bid": 5,
+      "review": 0,
+      "no-bid": 0
+     },
+     "no-bid": {
+      "bid": 9,
+      "review": 0,
+      "no-bid": 20
+     }
+    }
+   },
+   "without_primed": {
+    "n": 57,
+    "accuracy": 0.684,
+    "per_class": {
+     "bid": {
+      "support": 24,
+      "precision": 0.588,
+      "recall": 0.833
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 28,
+      "precision": 0.826,
+      "recall": 0.679
+     }
+    },
+    "macro_f1": 0.478,
+    "confusion": {
+     "bid": {
+      "bid": 20,
+      "review": 0,
+      "no-bid": 4
+     },
+     "review": {
+      "bid": 5,
+      "review": 0,
+      "no-bid": 0
+     },
+     "no-bid": {
+      "bid": 9,
+      "review": 0,
+      "no-bid": 19
+     }
+    }
+   },
+   "without_rule_changed": {
+    "n": 52,
+    "accuracy": 0.692,
+    "per_class": {
+     "bid": {
+      "support": 26,
+      "precision": 0.647,
+      "recall": 0.846
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 21,
+      "precision": 0.778,
+      "recall": 0.667
+     }
+    },
+    "macro_f1": 0.484,
+    "confusion": {
+     "bid": {
+      "bid": 22,
+      "review": 0,
+      "no-bid": 4
+     },
+     "review": {
+      "bid": 5,
+      "review": 0,
+      "no-bid": 0
+     },
+     "no-bid": {
+      "bid": 7,
+      "review": 0,
+      "no-bid": 14
+     }
+    }
+   },
+   "judgement_only": {
+    "n": 49,
+    "accuracy": 0.673,
+    "per_class": {
+     "bid": {
+      "support": 24,
+      "precision": 0.625,
+      "recall": 0.833
+     },
+     "review": {
+      "support": 5,
+      "precision": null,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 20,
+      "precision": 0.765,
+      "recall": 0.65
+     }
+    },
+    "macro_f1": 0.472,
+    "confusion": {
+     "bid": {
+      "bid": 20,
+      "review": 0,
+      "no-bid": 4
+     },
+     "review": {
+      "bid": 5,
+      "review": 0,
+      "no-bid": 0
+     },
+     "no-bid": {
+      "bid": 7,
+      "review": 0,
+      "no-bid": 13
+     }
+    }
+   },
+   "predictions": {
+    "884584-2026": "no-bid",
+    "884578-2026": "bid",
+    "884434-2026": "no-bid",
+    "883992-2026": "bid",
+    "883936-2026": "bid",
+    "883881-2026": "no-bid",
+    "883714-2026": "bid",
+    "883689-2026": "bid",
+    "883568-2026": "bid",
+    "883500-2026": "no-bid",
+    "883448-2026": "no-bid",
+    "883159-2026": "bid",
+    "883156-2026": "bid",
+    "883119-2026": "bid",
+    "882685-2026": "no-bid",
+    "882578-2026": "bid",
+    "882535-2026": "no-bid",
+    "882287-2026": "bid",
+    "882083-2026": "no-bid",
+    "882008-2026": "bid",
+    "881829-2026": "bid",
+    "881421-2026": "bid",
+    "881104-2026": "bid",
+    "880905-2026": "no-bid",
+    "880828-2026": "bid",
+    "880004-2026": "bid",
+    "879629-2026": "bid",
+    "879577-2026": "bid",
+    "879559-2026": "no-bid",
+    "879274-2026": "bid",
+    "879201-2026": "bid",
+    "879161-2026": "bid",
+    "878750-2026": "no-bid",
+    "878718-2026": "bid",
+    "878439-2026": "bid",
+    "878347-2026": "no-bid",
+    "878224-2026": "bid",
+    "878082-2026": "no-bid",
+    "877767-2026": "no-bid",
+    "877530-2026": "bid",
+    "877394-2026": "bid",
+    "877115-2026": "bid",
+    "877080-2026": "no-bid",
+    "876310-2026": "bid",
+    "876264-2026": "bid",
+    "876189-2026": "bid",
+    "875973-2026": "bid",
+    "875717-2026": "no-bid",
+    "875644-2026": "no-bid",
+    "875567-2026": "bid",
+    "875554-2026": "no-bid",
+    "874952-2026": "bid",
+    "874688-2026": "no-bid",
+    "874658-2026": "no-bid",
+    "874656-2026": "bid",
+    "874611-2026": "no-bid",
+    "874545-2026": "no-bid",
+    "874455-2026": "no-bid",
+    "874361-2026": "bid",
+    "874272-2026": "no-bid"
+   }
+  },
+  "tfidf_logreg": {
+   "all": {
+    "n": 60,
+    "accuracy": 0.55,
+    "per_class": {
+     "bid": {
+      "support": 26,
+      "precision": 0.516,
+      "recall": 0.615
+     },
+     "review": {
+      "support": 5,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 29,
+      "precision": 0.607,
+      "recall": 0.586
+     }
+    },
+    "macro_f1": 0.386,
+    "confusion": {
+     "bid": {
+      "bid": 16,
+      "review": 1,
+      "no-bid": 9
+     },
+     "review": {
+      "bid": 3,
+      "review": 0,
+      "no-bid": 2
+     },
+     "no-bid": {
+      "bid": 12,
+      "review": 0,
+      "no-bid": 17
+     }
+    }
+   },
+   "without_primed": {
+    "n": 57,
+    "accuracy": 0.544,
+    "per_class": {
+     "bid": {
+      "support": 24,
+      "precision": 0.5,
+      "recall": 0.625
+     },
+     "review": {
+      "support": 5,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 28,
+      "precision": 0.615,
+      "recall": 0.571
+     }
+    },
+    "macro_f1": 0.383,
+    "confusion": {
+     "bid": {
+      "bid": 15,
+      "review": 1,
+      "no-bid": 8
+     },
+     "review": {
+      "bid": 3,
+      "review": 0,
+      "no-bid": 2
+     },
+     "no-bid": {
+      "bid": 12,
+      "review": 0,
+      "no-bid": 16
+     }
+    }
+   },
+   "without_rule_changed": {
+    "n": 52,
+    "accuracy": 0.596,
+    "per_class": {
+     "bid": {
+      "support": 26,
+      "precision": 0.64,
+      "recall": 0.615
+     },
+     "review": {
+      "support": 5,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 21,
+      "precision": 0.577,
+      "recall": 0.714
+     }
+    },
+    "macro_f1": 0.422,
+    "confusion": {
+     "bid": {
+      "bid": 16,
+      "review": 1,
+      "no-bid": 9
+     },
+     "review": {
+      "bid": 3,
+      "review": 0,
+      "no-bid": 2
+     },
+     "no-bid": {
+      "bid": 6,
+      "review": 0,
+      "no-bid": 15
+     }
+    }
+   },
+   "judgement_only": {
+    "n": 49,
+    "accuracy": 0.592,
+    "per_class": {
+     "bid": {
+      "support": 24,
+      "precision": 0.625,
+      "recall": 0.625
+     },
+     "review": {
+      "support": 5,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "no-bid": {
+      "support": 20,
+      "precision": 0.583,
+      "recall": 0.7
+     }
+    },
+    "macro_f1": 0.42,
+    "confusion": {
+     "bid": {
+      "bid": 15,
+      "review": 1,
+      "no-bid": 8
+     },
+     "review": {
+      "bid": 3,
+      "review": 0,
+      "no-bid": 2
+     },
+     "no-bid": {
+      "bid": 6,
+      "review": 0,
+      "no-bid": 14
+     }
+    }
+   },
+   "predictions": {
+    "884584-2026": "no-bid",
+    "884578-2026": "no-bid",
+    "884434-2026": "no-bid",
+    "883992-2026": "bid",
+    "883936-2026": "no-bid",
+    "883881-2026": "no-bid",
+    "883714-2026": "bid",
+    "883689-2026": "no-bid",
+    "883568-2026": "bid",
+    "883500-2026": "bid",
+    "883448-2026": "bid",
+    "883159-2026": "no-bid",
+    "883156-2026": "bid",
+    "883119-2026": "no-bid",
+    "882685-2026": "no-bid",
+    "882578-2026": "bid",
+    "882535-2026": "no-bid",
+    "882287-2026": "bid",
+    "882083-2026": "no-bid",
+    "882008-2026": "no-bid",
+    "881829-2026": "no-bid",
+    "881421-2026": "no-bid",
+    "881104-2026": "bid",
+    "880905-2026": "no-bid",
+    "880828-2026": "bid",
+    "880004-2026": "bid",
+    "879629-2026": "review",
+    "879577-2026": "bid",
+    "879559-2026": "bid",
+    "879274-2026": "bid",
+    "879201-2026": "no-bid",
+    "879161-2026": "bid",
+    "878750-2026": "bid",
+    "878718-2026": "bid",
+    "878439-2026": "bid",
+    "878347-2026": "no-bid",
+    "878224-2026": "bid",
+    "878082-2026": "bid",
+    "877767-2026": "no-bid",
+    "877530-2026": "no-bid",
+    "877394-2026": "no-bid",
+    "877115-2026": "no-bid",
+    "877080-2026": "bid",
+    "876310-2026": "no-bid",
+    "876264-2026": "no-bid",
+    "876189-2026": "no-bid",
+    "875973-2026": "bid",
+    "875717-2026": "bid",
+    "875644-2026": "no-bid",
+    "875567-2026": "no-bid",
+    "875554-2026": "no-bid",
+    "874952-2026": "bid",
+    "874688-2026": "bid",
+    "874658-2026": "bid",
+    "874656-2026": "no-bid",
+    "874611-2026": "bid",
+    "874545-2026": "bid",
+    "874455-2026": "bid",
+    "874361-2026": "bid",
+    "874272-2026": "bid"
+   }
+  }
+ }
+}

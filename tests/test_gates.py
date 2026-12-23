@@ -62,3 +62,10 @@ def test_flags_downgrade_bid_to_review_and_bad_output_is_review():
     r = check(tender(description="SAP Betrieb"), PROFILE, TODAY)
     assert final_decision(r, "bid") == "review"
     assert final_decision(check(tender(), PROFILE, TODAY), "definitely bid!!") == "review"
+
+
+def test_value_written_in_text_is_read_when_field_is_empty():
+    big = tender(estimated_value=None, description="Gesamthöchstmenge von 6.672.219,50 € netto")
+    assert outcomes(check(big, PROFILE, TODAY))["value"] == "flag"
+    ok = tender(estimated_value=None, description="Geschätzter Auftragswert: 847.100 EUR netto")
+    assert outcomes(check(ok, PROFILE, TODAY))["value"] == "pass"

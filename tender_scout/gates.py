@@ -16,7 +16,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import date
 from typing import Any, Literal
 
-from .ted import Tender, days_left
+from .ted import Tender, amounts_in_text, days_left
 
 Outcome = Literal["pass", "fail", "unknown", "flag"]
 
@@ -73,11 +73,20 @@ def check(tender: Tender, profile: dict[str, Any], today: date | None = None) ->
         add(GateResult("deadline", "pass", f"{left} days left"))
 
     rng = profile.get("contract_value_eur") or {}
-    if tender.estimated_value is None:
+    text_values = amounts_in_text(tender.description)
+    lo, hi = rng.get("min", 0), rng.get("max", float("inf"))
+    if tender.estimated_value is None and text_values:
+        # Weaker evidence than the structured field: flag, don't fail.
+        top = max(text_values)
+        if top > hi or top < lo:
+            add(GateResult("value", "flag", f"notice text states EUR {top:,.0f}, outside {rng}"))
+        else:
+            add(GateResult("value", "pass", f"notice text states EUR {top:,.0f}"))
+    elif tender.estimated_value is None:
         add(GateResult("value", "unknown", "estimated value not stated"))
     elif tender.currency and tender.currency != "EUR":
         add(GateResult("value", "unknown", f"value in {tender.currency}, not compared"))
-    elif not rng.get("min", 0) <= tender.estimated_value <= rng.get("max", float("inf")):
+    elif not lo <= tender.estimated_value <= hi:
         add(GateResult("value", "fail", f"EUR {tender.estimated_value:,.0f} outside {rng}"))
     else:
         add(GateResult("value", "pass", f"EUR {tender.estimated_value:,.0f}"))
