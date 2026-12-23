@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     RESULTS.mkdir(exist_ok=True)
-    tag = "" if args.split == "all" and PROMPT_VERSION == "LEGACY" else f"-{args.split}-p{PROMPT_VERSION}"
+    tag = f"-{args.split}-p{PROMPT_VERSION}"  # one cache per split and prompt version
     cache_path = RESULTS / f"llm-{args.model.replace('/', '_')}{tag}{'-mock' if args.mock else ''}.jsonl"
     cache = {}
     if cache_path.exists():
