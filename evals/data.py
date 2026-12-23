@@ -50,3 +50,10 @@ SUBSETS = {
     "without_rule_changed": lambda c: not c.changed_after_rule_check,
     "judgement_only": lambda c: not c.primed and not c.changed_after_rule_check,
 }
+
+
+def load_split(name: str) -> set[str] | None:
+    """Publication numbers in a split ('calibration' or 'held_out'); None means all 60."""
+    if name == "all":
+        return None
+    return set(json.loads((DATA / "split.json").read_text())[name])

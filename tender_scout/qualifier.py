@@ -24,6 +24,11 @@ from .ted import Tender, days_left
 
 SKILL = (Path(__file__).resolve().parent.parent / "skills" / "qualify-tender" / "SKILL.md").read_text()
 SKILL_BODY = SKILL.split("---", 2)[2].strip() if SKILL.startswith("---") else SKILL
+SYSTEM_SUFFIX = (
+    "\n\nThe gate results below were computed in code and are final facts. "
+    "Do not re-judge a 'fail'. Return one compact JSON object only: at most 3 short quotes in evidence and 3 risks."
+)
+PROMPT_VERSION = __import__("hashlib").sha256((SKILL_BODY + SYSTEM_SUFFIX).encode()).hexdigest()[:8]
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
@@ -89,11 +94,7 @@ class MockProvider:
 
 
 def build_prompt(tender: Tender, profile: dict, report: gates.GateReport, today: date | None) -> tuple[str, str]:
-    system = (
-        SKILL_BODY
-        + "\n\nThe gate results below were computed in code and are final facts. "
-        "Do not re-judge a 'fail'. Return one compact JSON object only: at most 3 short quotes in evidence and 3 risks."
-    )
+    system = SKILL_BODY + SYSTEM_SUFFIX
     notice = {
         "publication_number": tender.publication_number,
         "title": tender.title,
