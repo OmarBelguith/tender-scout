@@ -10,7 +10,7 @@ Hamburg ([profile](profiles/nordlicht-it.json)). The tenders are real: in
 December 2026 alone, TED published 232 open IT-services notices for Germany,
 mostly in German.
 
-## What's here (v0.3)
+## What's here (v0.4)
 
 - **MCP server** ([`tender_scout/server.py`](tender_scout/server.py)) with four
   read-only tools: `search_tenders`, `get_tender`, `upcoming_deadlines`,
@@ -45,6 +45,30 @@ mostly in German.
   [security and permissions](docs/security.md) (including a lethal-trifecta
   audit: the agent has no outbound channel, by design).
 
+## Eval results so far
+
+Frozen set: 60 real notices, labelled by a person (26 bid, 5 review, 29
+no-bid). [How the labels were made, and their limits](data/LABELS.md).
+
+| System | Accuracy (all 60) | Accuracy (judgement-only, n=49) | Cost |
+|---|---:|---:|---:|
+| Always "no-bid" (majority) | 48% | 41% | 0 |
+| TF-IDF + logistic regression, leave-one-out | 55% | 59% | 0 |
+| Rules only (code gates) | 70% | 67% | 0 |
+| LLM qualifier + gates | not run yet | | est. $0.02 per 60 (Haiku 5.5) |
+
+Rules alone beat the text classifier: on 60 examples, a model trained on the
+words can't learn the company's constraints, while three hard gates encode
+them directly. Rules never predict "review", which caps their macro F1. Full
+tables: [`evals/results/baselines.md`](evals/results/baselines.md).
+
+```bash
+pip install -e ".[dev,eval]"
+python -m evals.baselines                                      # free
+python -m evals.run_llm --model anthropic/claude-haiku-5.5 --dry-run
+python -m evals.run_llm --model anthropic/claude-haiku-5.5 --max-usd 0.50
+```
+
 ## Design choices
 
 - **Inputs are validated before they reach the TED query.** CPV codes,
@@ -61,7 +85,7 @@ mostly in German.
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                       # 32 tests, no network needed
+pytest -q                       # 39 tests, no network needed
 tender-scout ingest --days 14   # live TED notices into tenders.sqlite
 tender-scout-mcp                # MCP server over stdio
 ```

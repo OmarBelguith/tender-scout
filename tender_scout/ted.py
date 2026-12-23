@@ -129,6 +129,8 @@ def normalize(notice: dict[str, Any]) -> Tender:
         value = float(value) if value is not None else None
     except (TypeError, ValueError):
         value = None
+    if value is not None and value <= 0:
+        value = None  # TED uses 0.00 as a placeholder for "not stated"
     cpv = list(dict.fromkeys(notice.get("classification-cpv") or []))
     if len(description) > MAX_DESCRIPTION_CHARS:
         description = description[:MAX_DESCRIPTION_CHARS].rstrip() + " …"
@@ -247,3 +249,25 @@ def days_left(deadline: str | None, today: date | None = None) -> int | None:
         return None
     today = today or datetime.now().date()
     return (date.fromisoformat(deadline) - today).days
+
+
+_AMOUNT = re.compile(
+    r"(?:(?:EUR|€)\s*(?P<pre>\d{1,3}(?:[.\s]\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?))"
+    r"|(?:(?P<post>\d{1,3}(?:[.\s]\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*(?:EUR|€|Euro))",
+    re.IGNORECASE,
+)
+
+
+def amounts_in_text(text: str, minimum: float = 1000.0) -> list[float]:
+    """Euro amounts written in notice text, German or English style (5.214.955,94 € / EUR 847.100)."""
+    found = []
+    for m in _AMOUNT.finditer(text or ""):
+        raw = m.group("pre") or m.group("post")
+        num = raw.replace(" ", "").replace(".", "").replace(",", ".")
+        try:
+            val = float(num)
+        except ValueError:
+            continue
+        if val >= minimum:
+            found.append(val)
+    return found

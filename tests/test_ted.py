@@ -61,3 +61,18 @@ def test_get_validates_publication_number():
 def test_days_left():
     assert days_left("2027-01-05", today=date(2026, 12, 19)) == 17
     assert days_left(None) is None
+
+
+def test_amounts_in_text_handles_german_and_english_formats():
+    from tender_scout.ted import amounts_in_text
+
+    assert amounts_in_text("beläuft sich auf 5.214.955,94 € netto") == [5214955.94]
+    assert amounts_in_text("Geschätzter Auftragswert: 847.100 EUR netto") == [847100.0]
+    assert amounts_in_text("EUR 1 250 000 maximum") == [1250000.0]
+    assert amounts_in_text("Lieferung in 39106 Magdeburg, 3 Jahre") == []
+
+
+def test_zero_value_is_treated_as_not_stated():
+    n = dict(FIXTURE["notices"][0])
+    n["estimated-value-lot"] = ["0.00"]
+    assert normalize(n).estimated_value is None
