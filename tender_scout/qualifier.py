@@ -92,7 +92,7 @@ def build_prompt(tender: Tender, profile: dict, report: gates.GateReport, today:
     system = (
         SKILL_BODY
         + "\n\nThe gate results below were computed in code and are final facts. "
-        "Do not re-judge a 'fail'. Return one JSON object only."
+        "Do not re-judge a 'fail'. Return one compact JSON object only: at most 3 short quotes in evidence and 3 risks."
     )
     notice = {
         "publication_number": tender.publication_number,
@@ -127,7 +127,7 @@ def parse_answer(text: str) -> dict[str, Any]:
 
 
 def qualify(tender: Tender, profile: dict, provider: Provider, today: date | None = None,
-            max_tokens: int = 500) -> dict[str, Any]:
+            max_tokens: int = 1200) -> dict[str, Any]:
     report = gates.check(tender, profile, today)
     system, user = build_prompt(tender, profile, report, today)
     completion = provider.complete(system, user, max_tokens)

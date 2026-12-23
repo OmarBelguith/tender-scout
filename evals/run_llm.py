@@ -25,7 +25,7 @@ from .metrics import score
 from .report import write_report
 
 RESULTS = Path(__file__).parent / "results"
-EST_OUTPUT_TOKENS = 250
+EST_OUTPUT_TOKENS = 500
 
 
 def prices(model: str) -> tuple[float, float]:

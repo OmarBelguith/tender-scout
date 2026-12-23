@@ -55,11 +55,18 @@ no-bid). [How the labels were made, and their limits](data/LABELS.md).
 | Always "no-bid" (majority) | 48% | 41% | 0 |
 | TF-IDF + logistic regression, leave-one-out | 55% | 59% | 0 |
 | Rules only (code gates) | 70% | 67% | 0 |
-| LLM qualifier + gates | not run yet | | est. $0.02 per 60 (Haiku 5.5) |
+| LLM qualifier + gates, Claude Haiku 5.5 | 57% | 51% | $0.04 per 60 |
+| LLM qualifier + gates, GPT-6 Luna | 55% | 47% | $0.02 per 60 |
 
 Rules alone beat the text classifier: on 60 examples, a model trained on the
 words can't learn the company's constraints, while three hard gates encode
-them directly. Rules never predict "review", which caps their macro F1. Full
+them directly. Rules never predict "review", which caps their macro F1. Both LLMs are far stricter than the human labeller: they almost never
+say "bid" (bid recall 19%) but are never wrong when they do (bid precision
+100%, no-bid recall 90-97%). They mark notices outside the profile's listed
+strengths (a Moodle platform, an ERP, a backup system) as low fit, where the
+labeller would still bid. That is a calibration gap between the skill's fit
+rubric and the bid manager, not a parsing bug. The next step is to fix it on
+a calibration split, not by tuning the prompt on all 60. Full
 tables: [`evals/results/baselines.md`](evals/results/baselines.md).
 
 ```bash
