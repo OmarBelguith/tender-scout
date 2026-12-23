@@ -76,6 +76,19 @@ python -m evals.run_llm --model anthropic/claude-haiku-5.5 --dry-run
 python -m evals.run_llm --model anthropic/claude-haiku-5.5 --max-usd 0.50
 ```
 
+## Pilot pack and operations
+
+- **Pilot pack** ([pilot/](pilot/)): a one-page executive summary, a
+  cost-savings model with every input tagged measured / sourced / assumption,
+  a runbook and an acceptance checklist.
+- **Container**: `docker build -t tender-scout . && docker run -p 8000:8000 tender-scout`
+  serves MCP over streamable HTTP at `/mcp`. It runs as a non-root user and has a
+  healthcheck. CI builds it and smoke-tests it (`scripts/smoke_http.py`).
+- **Tracing**: set `TENDER_SCOUT_TRACE=traces.jsonl` to get one line per tool
+  call (tool, arguments, outcome, error, duration).
+  `tender-scout traces traces.jsonl` prints the error rate and p50/p95
+  latency per tool.
+
 ## Design choices
 
 - **Inputs are validated before they reach the TED query.** CPV codes,

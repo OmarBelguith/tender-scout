@@ -14,9 +14,11 @@ from mcp.types import ToolAnnotations
 from pydantic import BaseModel
 
 import json
+import os
 from pathlib import Path
 
 from . import gates
+from .tracing import traced
 from .ted import InvalidInput, TedClient, TedUnavailable, Tender, build_query, days_left
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=True)
@@ -78,6 +80,7 @@ def build_server(client: TedClient | None = None, profile: dict | None = None) -
         ),
         annotations=READ_ONLY,
     )
+    @traced("search_tenders")
     def search_tenders(
         cpv: list[str] | None = None,
         countries: list[str] | None = None,
@@ -97,6 +100,7 @@ def build_server(client: TedClient | None = None, profile: dict | None = None) -
         description="Fetch one TED notice by publication number, e.g. 832181-2026.",
         annotations=READ_ONLY,
     )
+    @traced("get_tender")
     def get_tender(publication_number: str) -> TenderOut:
         try:
             tender = client.get(publication_number)
@@ -114,6 +118,7 @@ def build_server(client: TedClient | None = None, profile: dict | None = None) -
         ),
         annotations=READ_ONLY,
     )
+    @traced("upcoming_deadlines")
     def upcoming_deadlines(
         cpv: list[str],
         countries: list[str],
@@ -145,6 +150,7 @@ def build_server(client: TedClient | None = None, profile: dict | None = None) -
         ),
         annotations=READ_ONLY,
     )
+    @traced("check_gates")
     def check_gates(publication_number: str) -> dict:
         try:
             tender = client.get(publication_number)
@@ -158,7 +164,12 @@ def build_server(client: TedClient | None = None, profile: dict | None = None) -
 
 
 def main() -> None:
-    build_server().run()
+    """stdio by default; TENDER_SCOUT_TRANSPORT=http serves streamable HTTP (used in the container)."""
+    server = build_server()
+    if os.environ.get("TENDER_SCOUT_TRANSPORT", "stdio") == "http":
+        server.run("streamable-http", host=os.environ.get("HOST", "0.0.0.0"), port=int(os.environ.get("PORT", "8000")))
+    else:
+        server.run()
 
 
 if __name__ == "__main__":

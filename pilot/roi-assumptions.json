@@ -1,0 +1,19 @@
+{
+ "_note": "Nordlicht IT is fictional. Every input is tagged: measured (from this repo or TED), sourced (a published figure), or assumption (no source; replace it with the customer's own number in pilot week 1).",
+ "notices_per_month": {"value": 595, "unit": "notices", "kind": "measured",
+   "source": "TED Search API, 23 Dec 2026: same CPV/country/notice-type query as data/notices-2026-12-19.json, publication dates 1-30 Nov 2026"},
+ "hard_gate_share": {"value": 0.133, "unit": "share", "kind": "measured",
+   "source": "8 of 60 labelled notices fail a hard gate (deadline, value, country); all 8 were labelled no-bid. Caveat: those 8 labels were checked against the rules, see data/LABELS.md"},
+ "minutes_to_triage_a_notice": {"value": 10, "unit": "minutes", "kind": "assumption",
+   "source": "No published figure found for reading and triaging one notice. Measure it in pilot week 1 by timing 20 notices"},
+ "minutes_with_tool": {"value": 5, "unit": "minutes", "kind": "assumption",
+   "source": "Time to check a notice when the tool already shows a summary, days left, value and gate evidence. Not measured; scenario B only"},
+ "labour_cost_eur_per_hour": {"value": 58.50, "unit": "EUR/hour", "kind": "sourced",
+   "source": "Labour cost per hour worked, information and communication sector, Germany 2025 (Destatis estimate as tabled by statistiken-aktuell.de/arbeitskosten-2025-datenmonitor/; economy-wide figure EUR 45.00 per IHK Heilbronn-Franken citing Destatis)"},
+ "llm_cost_usd_per_notice": {"value": 0.00066, "unit": "USD", "kind": "measured",
+   "source": "Claude Haiku 5.5 via OpenRouter on the 60-notice eval, evals/results/"},
+ "hosting_eur_per_month": {"value": 20, "unit": "EUR/month", "kind": "assumption",
+   "source": "One small container plus storage. Replace with the customer's hosting quote"},
+ "cost_of_one_bid_eur": {"value": 1600, "unit": "EUR", "kind": "sourced",
+   "source": "IfM Bonn 2024: small and medium firms spend about EUR 900-1,600 per public tender (construction sector; upper end used). idw-online.de/en/news843780"}
+}
