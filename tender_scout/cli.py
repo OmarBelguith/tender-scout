@@ -19,7 +19,15 @@ def main(argv: list[str] | None = None) -> None:
     ing.add_argument("--countries", nargs="+", default=["DEU"])
     ing.add_argument("--days", type=int, default=14)
     ing.add_argument("--limit", type=int, default=100)
+    tr = sub.add_parser("traces", help="summarise a trace file written with TENDER_SCOUT_TRACE")
+    tr.add_argument("file")
     args = p.parse_args(argv)
+    if args.cmd == "traces":
+        from pathlib import Path
+
+        from .tracing import summarize
+        print(json.dumps(summarize(Path(args.file)), indent=1))
+        return
 
     since = (date.today() - timedelta(days=args.days)).isoformat()
     # All notice types, not only open calls: awards and changes close or alter procedures.
