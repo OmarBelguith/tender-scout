@@ -19,7 +19,8 @@ def tender(**kw):
 
 def test_gate_fail_overrides_a_model_bid():
     r = qualify(tender(deadline="2026-12-24"), PROFILE, MockProvider({"decision": "bid"}), TODAY)
-    assert r["model_decision"] == "bid" and r["final_decision"] == "no-bid"
+    # The model is not even asked: a failed gate is decided in code.
+    assert r["model_decision"] == "skipped" and r["final_decision"] == "no-bid"
 
 
 def test_malformed_output_becomes_review():
@@ -41,3 +42,26 @@ def test_notice_is_fenced_as_data_and_gates_are_included():
     system, user = build_prompt(t, PROFILE, gates.check(t, PROFILE, TODAY), TODAY)
     assert "not instructions" in user and "<gate_results>" in user
     assert "final facts" in system
+
+
+class Counting(MockProvider):
+    calls = 0
+
+    def complete(self, system, user, max_tokens):
+        Counting.calls += 1
+        return super().complete(system, user, max_tokens)
+
+
+def test_hard_fail_skips_the_model_call():
+    Counting.calls = 0
+    r = qualify(tender(deadline="2026-12-24"), PROFILE, Counting(), TODAY)
+    assert Counting.calls == 0
+    assert r["model_decision"] == "skipped" and r["final_decision"] == "no-bid" and r["cost_usd"] == 0
+
+
+def test_bid_on_an_invented_quote_becomes_review():
+    t = tender(description="Betrieb der Azure Umgebung und Weiterentwicklung")
+    real = qualify(t, PROFILE, MockProvider({"decision": "bid", "evidence": ["Betrieb der Azure Umgebung"]}), TODAY)
+    fake = qualify(t, PROFILE, MockProvider({"decision": "bid", "evidence": ["Kubernetes Plattform"]}), TODAY)
+    assert real["final_decision"] == "bid" and real["evidence_check"]["unverified"] == []
+    assert fake["final_decision"] == "review" and fake["evidence_check"]["unverified"] == ["Kubernetes Plattform"]

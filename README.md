@@ -68,7 +68,9 @@ labeller would still bid. That was a calibration gap between the skill's fit
 rubric and the bid manager. Round 1 fixed the rubric on a frozen 30-row
 calibration half and scored the held-out half once. Both models reached 63%
 on held-out (bid recall 39-46%, up from 8-15%), against 67% for the rules.
-[Calibration write-up](evals/CALIBRATION.md). Full
+[Calibration write-up](evals/CALIBRATION.md).
+Since then, code decides more: hard-gate failures skip the model, and every quote
+the model gives is checked against the notice ([write-up](evals/CODE_FIRST.md)). Full
 tables: [`evals/results/baselines.md`](evals/results/baselines.md).
 
 ```bash
