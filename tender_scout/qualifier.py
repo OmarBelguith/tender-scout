@@ -20,6 +20,7 @@ from typing import Any, Protocol
 import httpx
 
 from . import gates
+from .evidence import check_evidence
 from .ted import Tender, days_left
 
 SKILL = (Path(__file__).resolve().parent.parent / "skills" / "qualify-tender" / "SKILL.md").read_text()
@@ -129,18 +130,36 @@ def parse_answer(text: str) -> dict[str, Any]:
 
 def qualify(tender: Tender, profile: dict, provider: Provider, today: date | None = None,
             max_tokens: int = 1200) -> dict[str, Any]:
+    """Code first, model only where judgement pays.
+
+    1. Hard gates run in code. A failed gate is a no-bid and the model is not
+       called at all: no tokens spent on a decision code already made.
+    2. Otherwise the model judges fit, and gates.final_decision keeps the last word.
+    3. Every quote the model gives is checked against the notice in code. A
+       "bid" resting on a quote that is not in the notice becomes "review".
+    """
     report = gates.check(tender, profile, today)
+    base = {"publication_number": tender.publication_number, "gates": report.to_dict()}
+    if report.hard_fail:
+        return {**base, "model_decision": "skipped", "final_decision": "no-bid", "fit_score": None,
+                "evidence": [], "evidence_check": {"quotes": 0, "unverified": []},
+                "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "latency_s": 0.0}
     system, user = build_prompt(tender, profile, report, today)
     completion = provider.complete(system, user, max_tokens)
     answer = parse_answer(completion.text)
     model_decision = str(answer.get("decision", "invalid")).strip().lower()
+    evidence = answer.get("evidence", []) or []
+    ev_check = check_evidence(evidence, tender)
+    final = gates.final_decision(report, model_decision)
+    if final == "bid" and ev_check["unverified"]:
+        final = "review"
     return {
-        "publication_number": tender.publication_number,
+        **base,
         "model_decision": model_decision,
-        "final_decision": gates.final_decision(report, model_decision),
+        "final_decision": final,
         "fit_score": answer.get("fit_score"),
-        "evidence": answer.get("evidence", []),
-        "gates": report.to_dict(),
+        "evidence": evidence,
+        "evidence_check": ev_check,
         "input_tokens": completion.input_tokens,
         "output_tokens": completion.output_tokens,
         "cost_usd": round(completion.cost_usd, 6),
